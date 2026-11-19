@@ -37,6 +37,7 @@ Implementado significa código disponível e testes locais aprovados. Instalaç�
 | 0.12.0 | Modo Auto: conta nameplates inimigas vivas em alcance de Holy Strike (`NAME_PLATE_UNIT_ADDED/REMOVED`, `IsSpellInRange` por unidade) e usa AoE com 3+, segurando 2s; limiar 3 é suposição a calibrar; validação real pendente |
 | 0.12.1 | Diagnóstico: `auto_context` a cada atualização em combate, com `plates=` (nameplates acompanhadas) |
 | 0.12.2 | Revisão do guia de 19/11/2026: a prioridade Shockadin agora abre com Crusader e troca para Righteousness |
+| 0.12.3 | Consecration sem mana sai da prioridade em vez de travar a dica em "Not enough mana" (visto em AoE real); Auto validado: contagem 3 em melee com 3–7 nameplates |
 | Monitor | Consulta dos oito guias, relatório de diferenças e aceitação manual das revisões |
 
 Os ecos só são orientados com Unsealed Wrath e os dois selos aprendidos, Command como selo base recomendado e dados acessíveis. Não há troca automática de selos nem lançamento de habilidades.

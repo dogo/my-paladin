@@ -59,6 +59,9 @@ cds[1] = {startTime = 100, duration = 8, modRate = 1, isEnabled = true}
 cds[2] = {startTime = 100, duration = 10, modRate = 1, isEnabled = true}
 addon.GetSettings().combatMode = "aoe"
 Action("Consecration", "ready")
+C_Spell.IsSpellUsable = function(id) if id == 3 then return false, true end return usable, noMana end
+Action("Judgement", "wait", "8.0s") -- Consecration without mana must not hide the next real action
+C_Spell.IsSpellUsable = function() return usable, noMana end
 addon.GetSettings().combatMode = "single"
 ranges = false
 Action("Judgement", "check", "Move into range")

@@ -470,7 +470,8 @@ function addon.GetCombatAction(exclude)
                 waiting = waiting or candidate
             elseif state == "restricted" or state == "api_missing" or state == "unavailable" or state == "invalid" or state == "call_failed" then
                 unknown = unknown or candidate
-            else
+            elseif state ~= "no_mana" or name ~= "Consecration" then
+                -- Guide: Consecration only "if mana permits"; without mana it drops out instead of blocking the hint.
                 blocked = blocked or candidate
             end
         end
