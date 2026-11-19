@@ -99,8 +99,9 @@ addon.GetSettings().combatMode = "aoe"
 cds[1] = {isEnabled = true, isActive = true, startTime = secret, duration = secret, modRate = secret}
 cds[3] = nil
 Action("Consecration", "ready")
-cds[3] = {isEnabled = true, isActive = true, startTime = secret, duration = secret, modRate = secret}
-cds[2] = {isEnabled = true, isActive = true, startTime = secret, duration = secret, modRate = secret}
+-- The memory only covers an unreadable isOnGCD.
+cds[3] = {isEnabled = true, isActive = true, isOnGCD = secret, startTime = secret, duration = secret, modRate = secret}
+cds[2] = {isEnabled = true, isActive = true, isOnGCD = secret, startTime = secret, duration = secret, modRate = secret}
 Action("Consecration", "wait", "global cooldown")
 gcdOnly = {}
 Action("Judgement", "wait")
@@ -112,6 +113,9 @@ cds[3].isOnGCD, gcdOnly = true, {}
 Action("Consecration", "wait", "global cooldown")
 cds[3].isOnGCD = secret
 Action("Judgement", "wait")
+-- Forever returns isOnGCD true or nil; nil is Judgement's real cooldown even if it looked ready a frame after its cast.
+cds[3].isOnGCD, gcdOnly = true, {Judgement = true}
+Action("Consecration", "wait", "global cooldown")
 addon.GetSettings().combatMode = "single"
 addon.NoteSpellReady, addon.IsGcdOnlyCooldown = nil, nil
 cds[1], cds[2], cds[3] = nil, nil, nil

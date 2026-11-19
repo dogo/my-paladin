@@ -38,6 +38,7 @@ Implementado significa código disponível e testes locais aprovados. Instalaç�
 | 0.12.1 | Diagnóstico: `auto_context` a cada atualização em combate, com `plates=` (nameplates acompanhadas) |
 | 0.12.2 | Revisão do guia de 19/11/2026: a prioridade Shockadin agora abre com Crusader e troca para Righteousness |
 | 0.12.3 | Consecration sem mana sai da prioridade em vez de travar a dica em "Not enough mana" (visto em AoE real); Auto validado: contagem 3 em melee com 3–7 nameplates |
+| 0.12.4 | `isOnGCD` público vazio conta como cooldown real (o Forever devolve `true` ou vazio). Na dungeon, a memória de 1,6s fazia "Wait: Judgement" passar na frente de Consecration durante o GCD |
 | Monitor | Consulta dos oito guias, relatório de diferenças e aceitação manual das revisões |
 
 Os ecos só são orientados com Unsealed Wrath e os dois selos aprendidos, Command como selo base recomendado e dados acessíveis. Não há troca automática de selos nem lançamento de habilidades.

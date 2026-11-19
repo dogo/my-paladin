@@ -376,9 +376,9 @@ function addon.GetSpellReadiness(info, name, area, selfCast)
     Check("cooldown_activity_" .. name:gsub("%W", "_"), activityKnown and "public"
         or (issecretvalue(active) and "restricted" or "unavailable"), "C_Spell.GetSpellCooldown isActive flag")
     if activityKnown and not active then return Result("ready", readyDetail) end
-    -- isOnGCD is NeverSecret on Forever: true means only the global cooldown runs, false a real cooldown.
+    -- isOnGCD is NeverSecret on Forever and comes back true or nil (measured): nil is a real cooldown.
     local gcdRead, onGcd = pcall(function() return cooldown.isOnGCD end)
-    local gcdKnown = activityKnown and gcdRead and not issecretvalue(onGcd) and type(onGcd) == "boolean"
+    local gcdKnown = activityKnown and gcdRead and not issecretvalue(onGcd) and (onGcd == nil or type(onGcd) == "boolean")
     if gcdKnown and onGcd then return Result("cooldown", "Global cooldown", nil, true) end
     local realCooldown = nil
     if gcdKnown then realCooldown = false end
