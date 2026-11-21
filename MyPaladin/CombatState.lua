@@ -183,7 +183,8 @@ local function JudgementSealProbe()
     local ok, usable, noMana = pcall(C_Spell.IsSpellUsable, info.spellID)
     if not ok or not Public(usable) or type(usable) ~= "boolean" then return nil end
     if usable then return "active" end
-    if Public(noMana) and noMana == false then return "missing" end
+    -- Unusable during its own cooldown happens with the seal up, so only an idle Judgement proves absence.
+    if Public(noMana) and noMana == false and not (addon.IsCooldownActive and addon.IsCooldownActive(info.spellID)) then return "missing" end
 end
 
 -- The server needs a moment to apply a new seal; Judgement stays unusable meanwhile (seen up to ~1s in play).

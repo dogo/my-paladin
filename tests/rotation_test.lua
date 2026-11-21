@@ -69,6 +69,9 @@ ranges, noMana, usable = true, true, false
 Action("Judgement", "check", "Not enough mana")
 noMana, usable = false, false
 Action("Judgement", "check", "unusable")
+cds[1].isActive = true
+assert(addon.GetSpellReadiness(learned.Judgement, "Judgement") == "cooldown", "Forever: unusable during its own cooldown is the cooldown")
+cds[1].isActive = nil
 usable = secret
 Action("Judgement", "check", "protected")
 usable, ranges = true, secret

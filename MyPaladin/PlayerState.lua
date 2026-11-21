@@ -334,6 +334,14 @@ function addon.GetCombatHint(only)
     end
 end
 
+-- Public isActive only; anything unreadable counts as not active.
+function addon.IsCooldownActive(spellID)
+    local ok, cooldown = pcall(C_Spell.GetSpellCooldown, spellID)
+    if not ok or issecretvalue(cooldown) or type(cooldown) ~= "table" then return false end
+    local read, active = pcall(function() return cooldown.isActive end)
+    return read and not issecretvalue(active) and active == true
+end
+
 function addon.GetSpellReadiness(info, name, area, selfCast)
     local probe = "readiness_" .. name:gsub("%W", "_")
     local readyDetail = selfCast and "Usability and self-cast cooldown checked" or "Usability, range and cooldown checked"
@@ -352,7 +360,8 @@ function addon.GetSpellReadiness(info, name, area, selfCast)
     if not usable then
         if issecretvalue(noMana) then return Result("restricted", "Spell resource condition protected") end
         if noMana == true then return Result("no_mana", "Not enough mana") end
-        return Result("unusable", "Spell currently unusable")
+        -- Forever reports Judgement unusable for part of its own cooldown with the seal up (seen in play); the cooldown decides.
+        if not addon.IsCooldownActive(info.spellID) then return Result("unusable", "Spell currently unusable") end
     end
     if not selfCast then
         local rangeSpell = area and addon.GetLearnedSpell("Holy Strike") or info

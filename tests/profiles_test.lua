@@ -739,6 +739,15 @@ C_Spell.IsSpellUsable = function(id)
     if id == known.Judgement then return false, false end
     return usableBeforeProbe(id)
 end
+local cooldownBeforeProbe = C_Spell.GetSpellCooldown
+C_Spell.GetSpellCooldown = function(id)
+    local cooldown = cooldownBeforeProbe(id)
+    if id == known.Judgement then cooldown.isActive = true end
+    return cooldown
+end
+combatHint.scripts.OnUpdate(combatHint, 0.1)
+assert(FindText("Estimate: Seal of Righteousness"), "Unusable during its own cooldown proves nothing about the seal")
+C_Spell.GetSpellCooldown = cooldownBeforeProbe
 combatHint.scripts.OnUpdate(combatHint, 0.1)
 assert(FindText("Now: Seal of Righteousness"), "Judgement unusable without lack of mana is observed seal absence")
 C_Spell.IsSpellUsable = usableBeforeProbe
