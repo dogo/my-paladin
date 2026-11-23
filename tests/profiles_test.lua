@@ -260,7 +260,7 @@ Emit("PLAYER_REGEN_ENABLED")
 assert(FindText("Seal: Missing"))
 assert(FindText("Blessing: Missing"))
 assert(FindText("Aura: Missing"))
-assert(sealAlert:IsShown() and FindText("Seal missing") and FindText("Seal of Righteousness"))
+assert(not sealAlert:IsShown(), "A missing seal out of combat must not show the reminder")
 assert(sealAlert.icon.texture == known["Seal of Righteousness"], "Refresh the base seal after weapon changes outside combat")
 assert(sealAlert.mouseEnabled)
 sealAlert.scripts.OnDragStart(sealAlert)
@@ -397,7 +397,7 @@ activeBuffs = {}
 SetCheck("Highlight missing buffs", false)
 assert(not sealAlert:IsShown() and FindText("Blessing: Missing").textColor[1] == 0.7)
 SetCheck("Highlight missing buffs", true)
-assert(sealAlert:IsShown() and FindText("Blessing: Missing").textColor[1] == 1)
+assert(not sealAlert:IsShown() and FindText("Blessing: Missing").textColor[1] == 1)
 UnitPower = function() return 25 end
 UnitPowerMax = function() return 100 end
 FindText("+").scripts.OnClick()
@@ -817,7 +817,7 @@ end
 assert(not combatSealAlert:IsShown(), "Reloading in combat with restricted auras must not guess a missing seal")
 combat, restrictedBuffs = false, false
 combatEvents.scripts.OnEvent(combatEvents, "PLAYER_REGEN_ENABLED")
-assert(combatSealAlert:IsShown() and combatSealAlert.icon.texture == known["Seal of Righteousness"])
+assert(not combatSealAlert:IsShown() and combatSealAlert.icon.texture == known["Seal of Righteousness"])
 local traceSerial = MyPaladinLog.serial
 combatEvents.scripts.OnEvent(combatEvents, "UNIT_SPELLCAST_SUCCEEDED", "player", secret, secret)
 local secretCast = MyPaladinLog.entries[(MyPaladinLog.serial - 1) % 1000 + 1]

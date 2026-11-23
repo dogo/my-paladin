@@ -140,7 +140,8 @@ local function UpdateSealAlert(status, activeSeal)
     end
     sealAlert.icon:SetTexture(recommendedSealInfo.iconID)
     sealName:SetText(recommendedSeal)
-    if status == "missing" then
+    -- Out of combat a missing seal is expected; the panel still shows it.
+    if status == "missing" and combat then
         sealTitle:SetText("Seal missing")
         sealTitle:SetTextColor(1, 0.5, 0.2)
         sealHelp:SetText("Use your action bar")

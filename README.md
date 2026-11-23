@@ -93,7 +93,7 @@ Os lembretes de Dungeon incluem comida, água, buff de arma e Mana Potions. Raid
 
 ### Aviso de selo
 
-Quando detecta ausência de selo, o addon mostra **Seal missing** com o ícone e o nome do selo base recomendado. O aviso funciona com o painel fechado, desaparece ao aplicar um selo e reaparece quando detectar uma nova ausência. Use sua barra de ações para lançar a habilidade.
+Quando detecta ausência de selo **durante combate**, o addon mostra **Seal missing** com o ícone e o nome do selo base recomendado. O aviso funciona com o painel fechado, desaparece ao aplicar um selo e reaparece quando detectar uma nova ausência. Use sua barra de ações para lançar a habilidade. Fora de combate o aviso fica oculto; o painel continua mostrando **Seal: Missing**.
 
 A recomendação considera os selos aprendidos, Holy Shock e a arma equipada. Fora da abertura e da orientação de ecos, qualquer selo ativo oculta o aviso.
 
