@@ -569,6 +569,7 @@ end
 local function CreatePanel()
     panel = CreateFrame("Frame", "MyPaladinPanel", UIParent, "BackdropTemplate")
     panel:SetPoint("CENTER")
+    panel:Hide() -- Opens with /mp; never on login.
     panel:SetClampedToScreen(true)
     panel:SetMovable(true)
     panel:EnableMouse(true)

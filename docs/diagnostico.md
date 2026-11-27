@@ -43,7 +43,7 @@ Enquanto estivermos trabalhando na conversa, o relatório pode ser lido para con
 | Trocar Leveling/Dungeon/Raid e Single/AoE | `config/active` e estados com perfil/modo correspondentes; persistência após reload |
 | Fechar o painel, aplicar e deixar o selo acabar | `buff_seal` e `seal_hud` mudam; conferir ícone/texto na tela |
 | Ativar abertura Crusader numa luta longa | `opener_apply`, `opener_judge`, `opener_damage` conforme o debuff público; restrição produz conferência cinza |
-| Com Unsealed Wrath, acumular e gastar ecos | `echo_build` com 0/1, `echo_swap` com 2/3, `echo_wait` enquanto restarem, `echo_return` com zero |
+| Com Unsealed Wrath, acumular e gastar ecos | `echo_build` com 0 a 2, `echo_swap` com 3, `echo_wait` enquanto restarem, `echo_return` com zero |
 | Escolher Blessing/Aura específica | Buff diferente não satisfaz; preparação fora de combate; recebido de outro jogador satisfaz |
 | Usar Single/AoE contra alvo válido | `combat_hint` corresponde ao modo; Consecration orienta mana em AoE; tipo/vida restritos geram conferência |
 | Usar o macro Judgement/Holy Strike | `cast/succeeded` com IDs públicos, sem presumir efeito ou consumo de ecos |

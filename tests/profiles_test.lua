@@ -185,7 +185,8 @@ local panel
 for _, frame in ipairs(frames) do
     if frame.name == "MyPaladinPanel" then panel = frame end
 end
-assert(panel)
+assert(panel and not panel:IsShown(), "The panel must not open on login")
+SlashCmdList.MYPALADIN("")
 local function FindText(text)
     for _, frame in ipairs(frames) do
         if frame.text == text then return frame end
@@ -488,6 +489,11 @@ SlashCmdList.MYPALADIN("opener")
 assert(not addon.GetSettings().crusaderOpener and not panel:IsShown())
 assert(not sealAlert:IsShown(), "Disabling the opener must restore the normal seal reminder")
 unsealedLearned, weaponType, weaponSpeed = true, "INVTYPE_2HWEAPON", "Speed 3.40"
+for text, seal in pairs({ ["Tempo 3,40"] = "Seal of Command", ["Speed 2.60"] = "Seal of Righteousness", ["Mace"] = "Seal of Righteousness" }) do
+    weaponSpeed = text
+    assert(select(2, addon.GetRecommendedSeal()) == seal, "Weapon speed must parse in any client language: " .. text)
+end
+weaponSpeed = "Speed 3.40"
 activeBuffs = { ["Seal of Command"] = true }
 Emit("SPELLS_CHANGED")
 assert(not sealAlert:IsShown(), "Echo guidance only runs in combat")

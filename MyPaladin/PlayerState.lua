@@ -33,15 +33,16 @@ local function WeaponInfo()
             if not issecretvalue(line) then
                 local text = line.rightText
                 if not issecretvalue(text) and type(text) == "string" then
-                    -- shortcut: parse the English base-speed tooltip; use item metadata if Blizzard exposes it.
-                    local value = tonumber(text:match("Speed%s+(%d+%.?%d*)"))
+                    -- Speed is the only right-column number with two decimals ("Speed 3.40", "Tempo 3,40"), in any client language.
+                    local digits = text:match("(%d+[%.,]%d%d)%s*$")
+                    local value = digits and tonumber((digits:gsub(",", ".")))
                     if value and value > 0 then return value end
                 end
             end
         end
     end)
     Check("weapon_speed", ok and speed and "public" or (ok and "unavailable" or "call_failed"),
-        "C_TooltipInfo.GetInventoryItem; English base-speed extraction")
+        "C_TooltipInfo.GetInventoryItem; base-speed extraction")
     return equipLoc, ok and speed or nil
 end
 
