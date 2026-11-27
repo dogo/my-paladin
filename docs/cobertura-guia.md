@@ -81,7 +81,7 @@ Consultar o [índice geral](https://www.wowhead.com/forever/guides) pelos result
 
 As prioridades atuais distinguem Retribution de Shockadin. O primeiro alterna Command/Righteousness quando tem Unsealed Wrath; o segundo mantém Righteousness. Dungeon usa essencialmente os mesmos talentos de raid. Portanto o perfil de atividade não prova qual build foi aprendida. Fontes: [talentos](https://www.wowhead.com/forever/guide/classes/paladin/retribution/talent-builds-pve-dps) e [rotação](https://www.wowhead.com/forever/guide/classes/paladin/retribution/rotation-cooldowns-pve-dps).
 
-O guia costuma recomendar dois ecos em PvE. O monitor precisa distinguir a espera pelo acerto com Righteousness do retorno a Command. Mana condiciona Consecration; Crusader é preparação para inimigos duradouros. Inferência de implementação: a instrução geral de manter Command não pode cancelar a etapa de gastar ecos. Fonte: [rotação](https://www.wowhead.com/forever/guide/classes/paladin/retribution/rotation-cooldowns-pve-dps).
+O guia recomenda três ecos em PvE (revisão de 27/11/2026). O monitor precisa distinguir a espera pelo acerto com Righteousness do retorno a Command. Mana condiciona Consecration; Crusader é preparação para inimigos duradouros. Inferência de implementação: a instrução geral de manter Command não pode cancelar a etapa de gastar ecos. Fonte: [rotação](https://www.wowhead.com/forever/guide/classes/paladin/retribution/rotation-cooldowns-pve-dps).
 
 Exorcism depende do tipo do alvo; Hammer of Wrath depende de vida abaixo de 20%. Bênçãos, auras, dispels, cura e controle também fazem parte do kit descrito, ainda que não sejam uma rotação automática. Fonte: [habilidades](https://www.wowhead.com/forever/guide/classes/paladin/retribution/dps-abilities).
 

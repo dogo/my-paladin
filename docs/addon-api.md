@@ -89,7 +89,7 @@ A sequência segue a [abertura para lutas longas no guia de rotação de Forever
 
 ## Ecos de Command
 
-O registro de [Echo of Command, 1311703](https://www.wowhead.com/forever/spell=1311703/echo-of-command) identifica o buff de 15 segundos. Esse ID é distinto do talento [Unsealed Wrath, 1310735](https://www.wowhead.com/forever/spell=1310735/unsealed-wrath), cujo texto descreve até três cópias e consumo ao acertar com outro selo. O guia PvE recomenda gastar geralmente a partir de dois ecos. O ID do buff é verificado no retorno do cliente antes de usar a contagem; ainda falta calibrar essa leitura no cliente do jogador.
+O registro de [Echo of Command, 1311703](https://www.wowhead.com/forever/spell=1311703/echo-of-command) identifica o buff de 15 segundos. Esse ID é distinto do talento [Unsealed Wrath, 1310735](https://www.wowhead.com/forever/spell=1310735/unsealed-wrath), cujo texto descreve até três cópias e consumo ao acertar com outro selo. O guia PvE recomenda gastar a partir de três ecos (revisão de 27/11/2026). O ID do buff é verificado no retorno do cliente antes de usar a contagem; ainda falta calibrar essa leitura no cliente do jogador.
 
 `GetBuffStatus` disponibiliza a aura como quarto retorno após as verificações existentes de acesso e segredo. Retornos que não sejam uma tabela ou nil são tratados como indisponíveis. `GetEchoCount` consulta `Echo of Command` no jogador e valida `spellId == 1311703` e `applications` como inteiro de 1 a 3. Cada campo passa por `issecretvalue` antes de comparação, cálculo ou formatação. Ausência confirmada representa zero; aura presente com contagem zero, ID diferente ou campos inválidos representa indisponibilidade. Erros de consulta ou acesso aos campos não geram contagem presumida.
 

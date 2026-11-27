@@ -99,7 +99,7 @@ local function UpdateSealAlert(status, activeSeal)
             sealTitle:SetText("Build echoes")
             sealTitle:SetTextColor(0.4, 1, 0.4)
             sealName:SetText("Seal of Command")
-            sealHelp:SetText("Echoes: " .. count .. "/2 | Keep Command")
+            sealHelp:SetText("Echoes: " .. count .. "/3 | Keep Command")
         elseif echo == "swap" then
             sealTitle:SetText("Spend echoes")
             sealName:SetText("Seal of Righteousness")

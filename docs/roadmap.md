@@ -41,6 +41,7 @@ Implementado significa código disponível e testes locais aprovados. Instalaç�
 | 0.12.4 | `isOnGCD` público vazio conta como cooldown real (o Forever devolve `true` ou vazio). Na dungeon, a memória de 1,6s fazia "Wait: Judgement" passar na frente de Consecration durante o GCD |
 | 0.12.5 | Judgement "unusable" com o próprio cooldown ativo conta como cooldown (visto em dungeon, com o selo ativo): some o "Check: Judgement" cinza e a sonda de selo deixa de ver isso como selo ausente. Dungeon na 0.12.4: nenhum Consecration atrás de "Wait: Judgement" em AoE |
 | 0.12.6 | "Seal missing" só aparece em combate; fora dele o painel continua mostrando "Seal: Missing" |
+| 0.12.7 | Revisão do guia de 27/11/2026: Unsealed Wrath acumula 3 ecos de Command em PvE antes da troca para Righteousness (HUD "Echoes: n/3") |
 | Monitor | Consulta dos oito guias, relatório de diferenças e aceitação manual das revisões |
 
 Os ecos só são orientados com Unsealed Wrath e os dois selos aprendidos, Command como selo base recomendado e dados acessíveis. Não há troca automática de selos nem lançamento de habilidades.

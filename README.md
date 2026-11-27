@@ -123,8 +123,8 @@ A opção **Unsealed Wrath echoes** fica ligada por padrão e só atua com o tal
 
 | Aviso | Ação |
 | --- | --- |
-| **Build echoes** | Mantenha Command enquanto acumula 0 ou 1 eco |
-| **Spend echoes** | Com 2 ou 3 ecos, troque para Righteousness |
+| **Build echoes** | Mantenha Command enquanto acumula 0 a 2 ecos |
+| **Spend echoes** | Com 3 ecos, troque para Righteousness |
 | **Land a melee hit** | Mantenha Righteousness enquanto houver ecos de Command |
 | **Return to Command** | Volte a Command quando não houver mais ecos de Command |
 

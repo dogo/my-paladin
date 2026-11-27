@@ -223,7 +223,8 @@ function addon.GetEchoStep(sealStatus, activeSeal, primarySeal)
     local status, count = addon.GetEchoCount()
     if status ~= "known" then return status, command end
     if activeSeal == "Seal of Command" then
-        if count >= 2 then return "swap", righteousness, count end
+        -- Forever guide (2026-11-27 review): stack 3 echoes in PvE before spending them.
+        if count >= 3 then return "swap", righteousness, count end
         return "build", command, count
     end
     if count > 0 then return "wait", righteousness, count end

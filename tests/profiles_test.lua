@@ -493,11 +493,14 @@ Emit("SPELLS_CHANGED")
 assert(not sealAlert:IsShown(), "Echo guidance only runs in combat")
 combat = true
 Emit("PLAYER_REGEN_DISABLED")
-assert(FindText("Build echoes") and FindText("Echoes: 0/2 | Keep Command") and not panel:IsShown())
+assert(FindText("Build echoes") and FindText("Echoes: 0/3 | Keep Command") and not panel:IsShown())
 echoAura = { spellId = 1311703, applications = 1 }
 Emit("UNIT_AURA", secret)
-assert(FindText("Echoes: 1/2 | Keep Command"))
+assert(FindText("Echoes: 1/3 | Keep Command"))
 echoAura.applications = 2
+Emit("UNIT_AURA", secret)
+assert(FindText("Echoes: 2/3 | Keep Command"), "Two echoes keep building toward three")
+echoAura.applications = 3
 Emit("UNIT_AURA", secret)
 assert(FindText("Spend echoes") and sealAlert.icon.texture == known["Seal of Righteousness"])
 SetCheck("Crusader opener (long fights)", true)
@@ -540,7 +543,7 @@ assert(FindText("Check echoes") and FindText("Status restricted") and not FindTe
 echoRestricted, echoAura.applications = false, secret
 Emit("UNIT_AURA", secret)
 assert(FindText("Check echoes") and FindText("Status restricted"), "Secret counts must not be formatted")
-echoAura.spellId, echoAura.applications = 1311704, 2
+echoAura.spellId, echoAura.applications = 1311704, 3
 Emit("UNIT_AURA", secret)
 assert(FindText("Check echoes") and FindText("Status unavailable"))
 echoAura.spellId = 1311703

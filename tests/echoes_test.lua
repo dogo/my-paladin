@@ -46,8 +46,8 @@ assert(step == "build" and info == learned["Seal of Command"] and count == 0)
 for stacks = 1, 3 do
     aura = { spellId = 1311703, applications = stacks }
     step, info, count = Step("Seal of Command")
-    assert(step == (stacks >= 2 and "swap" or "build") and count == stacks)
-    assert(info == learned[stacks >= 2 and "Seal of Righteousness" or "Seal of Command"])
+    assert(step == (stacks >= 3 and "swap" or "build") and count == stacks)
+    assert(info == learned[stacks >= 3 and "Seal of Righteousness" or "Seal of Command"])
     for _ = 1, 3 do
         step, info, count = Step("Seal of Righteousness")
         assert(step == "wait" and count == stacks, "Swaps, misses and dodges must not imply the echoes were spent")
