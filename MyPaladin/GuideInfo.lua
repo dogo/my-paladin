@@ -1,2 +1,2 @@
 local _, addon = ...
-addon.guideInfo = { reviewedOn = "2026-11-27", patch = "1.60.1" }
+addon.guideInfo = { reviewedOn = "2026-12-08", patch = "1.60.1" }
