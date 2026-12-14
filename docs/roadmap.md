@@ -43,6 +43,7 @@ Implementado significa código disponível e testes locais aprovados. Instalaç�
 | 0.12.6 | "Seal missing" só aparece em combate; fora dele o painel continua mostrando "Seal: Missing" |
 | 0.12.7 | Revisão do guia de 27/11/2026: Unsealed Wrath acumula 3 ecos de Command em PvE antes da troca para Righteousness (HUD "Echoes: n/3") |
 | 0.12.8 | Painel começa fechado no login (abre com `/mp`); velocidade da arma lida pelo número com duas casas decimais, sem depender da palavra "Speed" |
+| 0.12.9 | Revisão dos guias de 14/12/2026 aceita para o patch 1.60.1 |
 | Monitor | Consulta dos oito guias, relatório de diferenças e aceitação manual das revisões |
 
 Os ecos só são orientados com Unsealed Wrath e os dois selos aprendidos, Command como selo base recomendado e dados acessíveis. Não há troca automática de selos nem lançamento de habilidades.
