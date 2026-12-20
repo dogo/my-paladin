@@ -29,6 +29,20 @@ Lido o texto disponível das oito páginas principais e dos dois complementos de
 - **Enchants & Consumables**: a página agora cobre o nível máximo. Os lembretes de preparação do addon são genéricos e não mudam.
 - **Overview, Talents & Builds, BiS**: só mudanças de texto, PvP e apresentação de tier sets. Sem impacto no addon.
 
+## Revisões de dezembro de 2026
+
+Os relatórios do monitor guardam só um trecho de cada diff, e os snapshots anteriores não são mantidos após a aceitação. Abaixo está o que os trechos mostram; o restante de cada mudança não foi registrado.
+
+- **08/12 — Enchants & Consumables**: a seção de encantamentos deixou de ser só para leveling e passou a ranquear opções de nível máximo. Os lembretes de preparação do addon são genéricos e não mudam.
+- **14/12 — Talents & Builds**: saiu o aviso de que as builds mudaram entre a beta e o lançamento. Sem impacto no addon.
+- **14/12 — Rotation**: mudança no parágrafo introdutório; o trecho guardado não mostra qual. As regras do addon não foram alteradas na 0.12.9.
+- **14/12 — Enchants & Consumables**: opções separadas para Shockadin, AoE e versão econômica em alguns slots. Sem impacto nos lembretes.
+- **14/12 — Leveling**: nova seção de equipamentos de leveling, com tabela de armas recomendadas. O addon não avalia equipamentos.
+- **14/12 — BiS**: os bônus de tier datamined da beta deram lugar ao aviso de um rework de itens na terça seguinte.
+- **20/12 — BiS**: o BiS foi atualizado após o rework de 15/12; Tier 1 com ilvl 70–72 e novos sets nos planners UW e Shockadin. Payloads em [cobertura](cobertura-guia.md). Sem impacto no addon.
+
+A coluna "Atualização exibida" da tabela acima é de 14/11/2026, exceto a data de Rotation; o monitor não registra a data exibida nas páginas.
+
 ## Conferências adicionais e divergências
 
 - [Unsealed Wrath](https://www.wowhead.com/forever/spell=1310735/unsealed-wrath): o tooltip descreve cópias do selo por 15 segundos, até três acúmulos. Um ataque que acerta com outro selo consome as cópias, cada uma com a chance normal de ativar o selo armazenado. Trocar o selo, sozinho, não comprova consumo. O ID da página do talento não comprova o ID do buff dos ecos no cliente. O registro separado de [Echo of Command, 1311703](https://www.wowhead.com/forever/spell=1311703/echo-of-command) identifica o buff usado na leitura de ecos; a leitura real ainda exige validação no cliente.

@@ -27,6 +27,8 @@ Os nomes Raid/Dungeon/PvP dentro de talentos e as divisões de rotação aparece
 | [Nível 20](https://www.wowhead.com/forever/guide/classes/paladin/retribution/level-20-dps-overview) | 29/09 | Visão geral; dicas solo/dungeon; builds Holy e Ret; rotação; drops; missões; crafting; camping; missões de classe. | 82 | Beta; calculadoras e uma entrada de item não ficaram completas. |
 | [Nível 30](https://www.wowhead.com/forever/guide/classes/paladin/retribution/level-30-dps-overview) | 10/10 | Visão geral; mudanças desde 20; dicas solo/dungeon; talentos; pontos Legacy; rotação; drops; missões; crafting; camping; missões de classe. | 113 | O artigo declara que deixou de ser atualizado; árvore interativa não validada. |
 
+As datas da tabela são da auditoria de 14/11/2026. As revisões posteriores aceitas pelo monitor estão em [guia-wowhead.md](guia-wowhead.md).
+
 São **457 referências visíveis somadas por artigo na extração inicial**, com repetições entre páginas. Incluem registros de habilidades/talentos, itens, missões, dungeons, profissões e outros registros do banco. **Não foram lidas 457 páginas individuais**. A contagem não mede subpáginas editoriais; o markup posterior permitiu separar os tipos de registros das oito páginas atuais, como descrito abaixo.
 
 ## Releitura do markup capturado
