@@ -54,10 +54,23 @@ Os valores abaixo foram copiados dos quatro embeds do [artigo de talentos](https
 
 O [embed de leveling](https://www.wowhead.com/forever/guide/classes/paladin/retribution/dps-leveling-tips) repete exatamente o payload PvE Retribution e acrescenta `abilities=true`. Isso confirma a reutilização da configuração, sem verificar a lista de ranks produzida pela calculadora.
 
-O markup de [BiS](https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear) recupera os IDs de raid `280930`, `280929`, `280928`, `280925`, `280927`, `280926` e os craftados `273910`, `273909`, `273908`, `273911`. Contém quatro IDs de screenshots e um embed de gear planner. As abas de bônus Holy/Protection/Retribution foram conferidas; o próprio artigo os classifica como placeholders. IDs recuperados não confirmam estatísticas dos itens nem tornam o conjunto definitivo. O payload do planner é:
+O markup de [BiS](https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear) recupera os IDs de raid `280930`, `280929`, `280928`, `280925`, `280927`, `280926` e os craftados `273910`, `273909`, `273908`, `273911`. Na consulta de 20/12/2026, após o rework de itens de 15/12, o markup contém cinco embeds de gear planner na seção de Phase 1, um por aba. O ilvl do Tier 1 passou para 70–72. As abas de bônus Holy/Protection/Retribution foram conferidas; o próprio artigo os classifica como placeholders. IDs recuperados não confirmam estatísticas dos itens nem tornam o conjunto definitivo. Os payloads dos planners são:
 
 ```text
-paladin/human/FQBgcAAAAAQBB09r8AznOBC1Xt8AorbBD09v28LBF09t0oZAG1AyBH09u1UYBI09s0oXBJ1BC0oKBK1At8AolgAL1XeAM0eYAN1WKAO0euBP1CuzIaAQz7-AS46QT
+Best in Slot (UW)
+paladin/undead/FQBgcJ4f0gCDkjR4iKh5H6hjJGvohgvtAQBB47u41UYBC47-q8AorbAD48VBBF48VA0oZAG47sEBH48U_1UYBI48U-0oXBJ47-m8AhvwBK48U98AolgAL48J0AM471pAN0c5AO1MRBP47uO8AhfjBQ47qp0oiAS46QT
+
+Best in Slot (Shockadin)
+paladin/undead/FQBgcO4gEx4J3hAQ4iKw5H6gdGvohgvtAQBB47u41UYBC47u_8AosBAD472CBF47130oZAG47-pBH47101UcBI47ub8AqFSBJ47-m8AhvwBK47-v8AgCWAL48J0AM471pAN0c5AO1MRBP47vr8AhfjBQ47qp8AhfcAS46QT
+
+Pre-Raid: 6pc - UW
+paladin/undead/FQBgcJ4f0gCDkjR4iKh5H6hjJGvkndmhAQBBy1A1UYBCzgT8AosBAD4vJ5BF4vJ90oZAG4vJ7BH41ae1UYBI4vJ-0oXBJ4vJ68AhvwBK4vJ_8AgCWAL0ddAM46P2ANzJtAO1MRBP46P78AhfjBQpn0oiAS1aD
+
+Pre-Raid: 4pc - UW
+paladin/undead/FQBgcJ4f0gCDkjR4iKh5H6hjJGvkndmhAQBBy1A1UYBCzgT8AosBAD4vJ5BF41Yk0oZAG4vJ7BH41ae1UYBI490Z0oXBJ4vJ68AhvwBK4vJ_8AgCWAL0ddAM46P2ANzJtAO1MRBP46P78AhfjBQpn0oiAS1aD
+
+Pre-Raid: Shockadin
+paladin/undead/FQBgcO4gEx4J3hAQ4iKw5H6gdGvgakgdAQBB407H1UcBC1Nj8AosBAD4vJ5BF4vJ90oZAG4vJ7BH41ae1UcBI4vJ-8AqFSBJ4vJ68AhvwBK4vJ_8AgCWAL1MjAM46P2ANzJtAO46QWBP46P78AhfjBQpn8AhfcAS1aD
 ```
 
 ## Páginas adicionais encontradas e consultadas
