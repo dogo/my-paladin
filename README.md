@@ -138,7 +138,7 @@ Use `/mp echoes` ou Settings para desligar a orientação no perfil ativo. **Hig
 
 **Auto** (0.12.0) conta as nameplates inimigas vivas em alcance de Holy Strike e passa a AoE com 3 ou mais, mantendo AoE por 2s quando a contagem cai. O guia pede Consecration só ao matar muitos inimigos de uma vez, sem dar número; 3 é um ponto de partida a ajustar. Exige nameplates inimigas visíveis nas opções do jogo; sem elas, Auto fica em Single. O botão do topo alterna Single → AoE → Auto.
 
-O botão **Mode: Single** / **Mode: AoE** no topo do painel mostra o contexto atual; clique nele ou use os comandos correspondentes para alternar. A escolha é manual e fica salva por perfil. **Combat context hints** em Settings controla uma dica independente abaixo do aviso de selo, inclusive com o painel fechado.
+O botão **Mode: Single** / **Mode: AoE** / **Mode: Auto** no topo do painel mostra o contexto atual; clique nele ou use os comandos correspondentes para alternar. O modo escolhido fica salvo por perfil; em Auto, a troca entre Single e AoE é automática. **Combat context hints** em Settings controla uma dica independente abaixo do aviso de selo, inclusive com o painel fechado.
 
 Na 0.9.0, a dica deixa de ser um lembrete permanente. Em combate, com alvo válido, procura uma habilidade aprendida com **usabilidade, alcance e cooldown públicos e válidos**. Em Single, considera Judgement → Hammer of Wrath elegível → Holy Strike → Exorcism elegível. Em AoE, Consecration entra após Judgement. A ordem acompanha o guia de Forever; as decisões de selo/ecos continuam separadas.
 
