@@ -517,6 +517,32 @@ end
 
 local function Snapshot(state, values) addon.Trace("snapshot", state, values) end
 
+-- Talents of the active loadout (rank 0 included), or nil when the trait tree cannot be read.
+-- `staged` counts points clicked in the talent window but not applied yet.
+function addon.GetTalentRanks(staged)
+    local traits = C_Traits
+    local configID = C_ClassTalents and Read(C_ClassTalents.GetActiveConfigID)
+    local config = configID and traits and Read(traits.GetConfigInfo, configID)
+    local treeID = type(config) == "table" and type(config.treeIDs) == "table" and config.treeIDs[1]
+    local nodes = treeID and Read(traits.GetTreeNodes, treeID)
+    if type(nodes) ~= "table" then return nil end
+    local talents = {}
+    for _, nodeID in ipairs(nodes) do
+        local node = Read(traits.GetNodeInfo, configID, nodeID)
+        local rank = type(node) == "table" and (staged and node.currentRank or node.activeRank)
+        local entryID = type(rank) == "number" and (type(node.activeEntry) == "table" and node.activeEntry.entryID
+            or type(node.entryIDs) == "table" and node.entryIDs[1])
+        local entry = entryID and Read(traits.GetEntryInfo, configID, entryID)
+        local definition = type(entry) == "table" and entry.definitionID and Read(traits.GetDefinitionInfo, entry.definitionID)
+        local spellID = type(definition) == "table" and definition.spellID
+        if spellID then
+            talents[#talents + 1] = { spellID = spellID, rank = rank, maxRank = node.maxRanks, nodeID = nodeID,
+                name = C_Spell and Read(C_Spell.GetSpellName, spellID) or "" }
+        end
+    end
+    return talents, Read(traits.GenerateImportString, configID)
+end
+
 function addon.TraceCharacter()
     local level = Read(UnitLevel, "player")
     Snapshot("level", { count = level })
@@ -542,23 +568,11 @@ function addon.TraceCharacter()
             Snapshot("equip", { spell = itemID, count = slot, detail = name })
         end
     end
-    local traits = C_Traits
-    local configID = C_ClassTalents and Read(C_ClassTalents.GetActiveConfigID)
-    local config = configID and traits and Read(traits.GetConfigInfo, configID)
-    local treeID = type(config) == "table" and type(config.treeIDs) == "table" and config.treeIDs[1]
-    local nodes = treeID and Read(traits.GetTreeNodes, treeID)
-    if type(nodes) ~= "table" then Snapshot("talent", { detail = "Talent tree unavailable" }); return end
-    Snapshot("talent_export", { detail = Read(traits.GenerateImportString, configID) })
-    for _, nodeID in ipairs(nodes) do
-        local node = Read(traits.GetNodeInfo, configID, nodeID)
-        local rank = type(node) == "table" and node.activeRank
-        local entryID = rank and rank > 0 and type(node.activeEntry) == "table" and node.activeEntry.entryID
-        local entry = entryID and Read(traits.GetEntryInfo, configID, entryID)
-        local definition = type(entry) == "table" and entry.definitionID and Read(traits.GetDefinitionInfo, entry.definitionID)
-        local spellID = type(definition) == "table" and definition.spellID
-        if spellID then
-            local name = C_Spell and Read(C_Spell.GetSpellName, spellID) or ""
-            Snapshot("talent", { spell = spellID, count = rank, detail = name .. " " .. rank .. "/" .. tostring(node.maxRanks) })
-        end
+    local talents, export = addon.GetTalentRanks()
+    if not talents then Snapshot("talent", { detail = "Talent tree unavailable" }); return end
+    Snapshot("talent_export", { detail = export })
+    for _, talent in ipairs(talents) do
+        if talent.rank > 0 then Snapshot("talent", { spell = talent.spellID, count = talent.rank,
+            detail = talent.name .. " " .. talent.rank .. "/" .. tostring(talent.maxRank) }) end
     end
 end

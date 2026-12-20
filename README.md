@@ -20,6 +20,7 @@ Desenvolvido para **Forever 1.60.1**, Interface **16001**, com o cliente em ingl
 - Diagnóstico local das decisões dos avisos, casts públicos e erros do addon.
 - Motivos de restrição das APIs, separados entre fora e dentro de combate no relatório.
 - Painel compacto ou expandido, com posição ajustável.
+- Talentos e treinamento conferidos com o guia de leveling, com brilho no próximo talento da janela de talentos.
 
 ## Instalação
 
@@ -35,6 +36,7 @@ _forever_/Interface/AddOns/MyPaladin/
 ├── MyPaladin.lua
 ├── Profiles.lua
 ├── PlayerState.lua
+├── Training.lua
 ├── Diagnostics.lua
 ├── CombatState.lua
 ├── ActionHints.lua
@@ -62,6 +64,7 @@ Desde a 0.9.0, o instalador permite atualizar uma instalação já migrada com o
 | `/mp opener` | Liga ou desliga a abertura com Crusader no perfil ativo |
 | `/mp echoes` | Liga ou desliga a orientação de ecos no perfil ativo |
 | `/mp single` / `/mp aoe` / `/mp auto` | Seleciona o contexto da luta no perfil ativo |
+| `/mp training` | Compara talentos e magias treinadas com o guia de leveling |
 | `/mp move` | Mostra os avisos fora de combate para arrastá-los; repita para travar |
 | `/mp trace` | Mostra o estado do diagnóstico |
 | `/mp trace on` / `/mp trace off` | Liga ou desliga a gravação local |
@@ -183,6 +186,14 @@ Em combate o jogo esconde os selos do addon, mas o **Cooldown Manager** da Blizz
 
 O item **Seals** apagado prova ausência quando agrupa todos os selos aprendidos; um selo fora das barras não prova nada, e então a ausência vem da usabilidade de Judgement. Durante o GCD, o pedido de selo fica fixo em **Now**, sem alternar com **Wait**. O addon só lê os ícones da Blizzard, sem alterá-los, e não lê duração nem stacks. A contagem de ecos continua dependendo da leitura pública da aura.
 
+### Talentos e treinamento
+
+Abaixo do nível 60, o addon compara seus talentos e magias com o [guia de leveling](https://www.wowhead.com/forever/guide/classes/paladin/retribution/dps-leveling-tips). A conferência roda fora de combate, ao entrar no jogo, ao subir de nível e quando talentos ou magias mudam, e avisa no chat só quando o resultado muda: magias obrigatórias ainda não treinadas e pontos de talento fora da ordem do guia. `/mp training` mostra o detalhe e o próximo talento do guia.
+
+As trocas que o guia permite não contam como desvio: Deflection no lugar de Benediction, Vindication no lugar de Unyielding Faith e Reverence no lugar de Precision. Exorcism fica de fora, porque o guia só o recomenda contra Undead e Demon. Ranks de magias não são conferidos, porque o guia não diz em que nível cada rank aparece.
+
+Com pontos de talento livres, a janela de talentos brilha no próximo talento do guia que falta no personagem. O brilho acompanha os cliques antes de **Apply Changes** e some quando os pontos acabam. O addon não compra talentos.
+
 ### Diagnóstico da sessão
 
 A gravação começa ligada, com até **1000 registros por personagem**. Para analisar depois de jogar, use `/reload` ou saia normalmente e execute:
@@ -220,6 +231,7 @@ luajit tests/rotation_test.lua
 luajit tests/combat_state_test.lua
 luajit tests/action_hints_test.lua
 luajit tests/character_snapshot_test.lua
+luajit tests/training_test.lua
 python -m unittest discover -s tests -p 'test_*.py'
 ```
 

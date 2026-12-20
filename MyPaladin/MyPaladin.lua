@@ -717,8 +717,9 @@ local events = CreateFrame("Frame")
 events:RegisterEvent("ADDON_LOADED")
 events:SetScript("OnEvent", function(self, event, unit, action, spellID)
     if event == "ADDON_LOADED" then
+        -- The talent window is load-on-demand; attach the guide glow when it loads.
+        if unit == "Blizzard_PlayerSpells" then addon.AttachTalentGlow(); return end
         if unit ~= addonName then return end
-        self:UnregisterEvent("ADDON_LOADED")
         local _, class = UnitClass("player")
         if class ~= "PALADIN" then return end
         if select(4, GetBuildInfo()) ~= 16001 or not GetLocale():match("^en") then
@@ -759,6 +760,8 @@ events:SetScript("OnEvent", function(self, event, unit, action, spellID)
                 Say("Echo guidance: " .. (settings.echoGuidance and "enabled" or "disabled") .. " for " .. addon.GetProfile().name)
             elseif message == "move" then
                 ToggleMove()
+            elseif message == "training" then
+                addon.CheckTraining(Say, true)
             elseif message == "single" or message == "aoe" or message == "auto" then
                 addon.GetSettings().combatMode = message
                 RefreshProfile()
@@ -800,6 +803,7 @@ events:SetScript("OnEvent", function(self, event, unit, action, spellID)
         self:RegisterEvent("PLAYER_DEAD")
         self:RegisterEvent("PLAYER_ALIVE")
         RefreshProfile()
+        addon.AttachTalentGlow()
         Say("Active profile: " .. addon.GetProfile().name .. ". Use /mp to open or close.")
     elseif event == "PLAYER_LOGOUT" then
         if not InCombatLockdown() then addon.TraceCharacter() end
@@ -846,5 +850,8 @@ events:SetScript("OnEvent", function(self, event, unit, action, spellID)
         end
         addon.TraceState("lifecycle", event)
         RefreshProfile()
+        if event == "SPELLS_CHANGED" or event == "PLAYER_LEVEL_UP" or event == "PLAYER_ENTERING_WORLD" then
+            addon.CheckTraining(Say)
+        end
     end
 end)

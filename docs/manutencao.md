@@ -55,7 +55,8 @@ Use esse diff para conferir e atualizar, antes de aceitar:
 1. **Regras do addon e testes**, quando a mudança afetar rotação, selos, ecos, preparação ou habilidades.
 2. **`docs/guia-wowhead.md`**: uma entrada por página alterada, com a data da consulta, o que mudou e o impacto no addon ("sem impacto" também conta).
 3. **`docs/cobertura-guia.md`**: payloads de talentos e gear planner, IDs de itens e contagens que tenham mudado. Copie os valores do diff; não os deixe para depois.
-4. **`docs/roadmap.md`** e versão: uma linha na tabela e a versão nova em `MyPaladin/MyPaladin.toc` e no `addon=` de `MyPaladin/Diagnostics.lua`.
+4. **`MyPaladin/Training.lua`**: se a revisão mudar a ordem de talentos ou as magias obrigatórias do guia de leveling, atualize as tabelas.
+5. **`docs/roadmap.md`** e versão: uma linha na tabela e a versão nova em `MyPaladin/MyPaladin.toc` e no `addon=` de `MyPaladin/Diagnostics.lua`.
 
 Depois disso, aceite, rode os testes, faça o commit e reinstale com `python scripts/install_addon.py`. Para conferir, a versão e a data da revisão na pasta instalada devem ser as mesmas do repositório.
 

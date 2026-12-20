@@ -4,6 +4,7 @@ local function LoadProfiles()
     assert(loadfile("MyPaladin/Profiles.lua"))("MyPaladin", addon)
     assert(loadfile("MyPaladin/Diagnostics.lua"))("MyPaladin", addon)
     assert(loadfile("MyPaladin/PlayerState.lua"))("MyPaladin", addon)
+    assert(loadfile("MyPaladin/Training.lua"))("MyPaladin", addon)
     assert(loadfile("MyPaladin/CombatState.lua"))("MyPaladin", addon)
     assert(loadfile("MyPaladin/ActionHints.lua"))("MyPaladin", addon)
     return addon

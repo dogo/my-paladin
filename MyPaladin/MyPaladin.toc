@@ -1,13 +1,14 @@
 ## Interface: 16001
 ## Title: My Paladin
 ## Notes: Retribution PvE companion with Leveling, Dungeon and Raid profiles.
-## Version: 0.12.11
+## Version: 0.12.12
 ## SavedVariablesPerCharacter: MyPaladinDB, MyPaladinLog
 
 GuideInfo.lua
 Profiles.lua
 Diagnostics.lua
 PlayerState.lua
+Training.lua
 CombatState.lua
 ActionHints.lua
 MyPaladin.lua

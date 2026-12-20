@@ -46,6 +46,7 @@ Implementado significa código disponível e testes locais aprovados. Instalaç�
 | 0.12.9 | Revisão dos guias de 14/12/2026 aceita para o patch 1.60.1 |
 | 0.12.10 | Revisão dos guias de 20/12/2026 aceita para o patch 1.60.1 (só BiS mudou; sem impacto nas regras) |
 | 0.12.11 | Snapshot do personagem ao sair ou dar `/reload` fora de combate: nível, atributos, equipamento e talentos, na seção "Personagem no último logout" do relatório. O monitor passa a conferir os ecos pela regra de 3 acúmulos |
+| 0.12.12 | Talentos e treinamento conferidos com o guia de leveling (`/mp training`, aviso no chat) e brilho no próximo talento do guia na janela de talentos quando há pontos livres |
 | Monitor | Consulta dos oito guias, relatório de diferenças e aceitação manual das revisões |
 
 Os ecos só são orientados com Unsealed Wrath e os dois selos aprendidos, Command como selo base recomendado e dados acessíveis. Não há troca automática de selos nem lançamento de habilidades.
@@ -101,7 +102,7 @@ Na sessão `1794851406-15` (0.10.4, AoE), a ordem seguiu o guia: Judgement → C
 
 - Validar primeiro: indicação de dano alternando, renovação estimada do selo, ausência de alertas concorrentes, tecla do macro e destaque correto durante uma luta real.
 - Separar defensivos e controle de dano, com alertas específicos baseados em sinais disponíveis; não inventar limiar de vida quando a informação estiver oculta.
-- Orientação de talentos e treinamento conforme o personagem e o guia de Forever, antes de novas telas de estatísticas.
+- Orientação de talentos e treinamento: feita para o leveling na 0.12.12. Faltam ranks de magias e a build de nível 60, que vem da página de talentos.
 - Ampliar mapeamento para barras substitutas e macros complexos após testar as barras padrão.
 - Avaliar aproximações de ecos somente com opção explícita e calibração; as contagens atuais continuam dependendo de leitura pública.
 

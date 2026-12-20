@@ -45,6 +45,8 @@ local function ProcGlow(button)
     return glow
 end
 
+addon.ProcGlow = ProcGlow
+
 local function Border(button)
     if borders[button] then return borders[button] end
     local edges = {glow = ProcGlow(button)}
