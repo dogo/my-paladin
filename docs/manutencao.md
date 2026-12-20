@@ -40,6 +40,25 @@ python scripts/check_guides.py --accept --patch 1.60.2
 
 Substitua o patch pelo valor correto. A aceitação atualiza `guides.json` e `MyPaladin/GuideInfo.lua`; não modifica as regras do addon. Reinstale os arquivos atualizados para levar a nova referência ao jogo.
 
+### Antes de aceitar: registrar o que mudou
+
+A aceitação substitui os snapshots revisados pelos atuais, e o relatório guarda só um trecho de cada diff. Depois do `--accept`, a versão anterior das páginas não existe mais. O que não for registrado antes se perde, como aconteceu com a mudança de Rotation de 14/12/2026.
+
+Com a revisão ainda pendente, gere o diff completo das páginas alteradas:
+
+```sh
+python -I -c "import json,difflib;s=json.load(open('.guide-monitor/state.json'));[print(f'== {k}',*difflib.unified_diff(s['reviewed'][k]['text'].splitlines(),v['text'].splitlines(),lineterm='',n=1),sep='\n') for k,v in s['latest'].items() if v['text']!=s['reviewed'].get(k,{}).get('text')]"
+```
+
+Use esse diff para conferir e atualizar, antes de aceitar:
+
+1. **Regras do addon e testes**, quando a mudança afetar rotação, selos, ecos, preparação ou habilidades.
+2. **`docs/guia-wowhead.md`**: uma entrada por página alterada, com a data da consulta, o que mudou e o impacto no addon ("sem impacto" também conta).
+3. **`docs/cobertura-guia.md`**: payloads de talentos e gear planner, IDs de itens e contagens que tenham mudado. Copie os valores do diff; não os deixe para depois.
+4. **`docs/roadmap.md`** e versão: uma linha na tabela e a versão nova em `MyPaladin/MyPaladin.toc` e no `addon=` de `MyPaladin/Diagnostics.lua`.
+
+Depois disso, aceite, rode os testes, faça o commit e reinstale com `python scripts/install_addon.py`. Para conferir, a versão e a data da revisão na pasta instalada devem ser as mesmas do repositório.
+
 ## Agendamento com systemd
 
 As unidades em `ops/` consultam os guias diariamente às **09:00 de America/Sao_Paulo**. Ajuste `WorkingDirectory` e `ExecStart` no arquivo `.service` para o caminho do seu clone antes de instalar.
