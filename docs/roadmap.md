@@ -102,7 +102,7 @@ Na sessão `1794851406-15` (0.10.4, AoE), a ordem seguiu o guia: Judgement → C
 
 - Validar primeiro: indicação de dano alternando, renovação estimada do selo, ausência de alertas concorrentes, tecla do macro e destaque correto durante uma luta real.
 - Separar defensivos e controle de dano, com alertas específicos baseados em sinais disponíveis; não inventar limiar de vida quando a informação estiver oculta.
-- Orientação de talentos e treinamento: feita para o leveling na 0.12.12. Faltam ranks de magias e a build de nível 60, que vem da página de talentos.
+- Orientação de talentos e treinamento: feita para o leveling na 0.12.12; brilho validado no jogo em 20/12/2026 (nível 35, Two-Handed Weapon Specialization 2/3 com 1 ponto livre). Faltam ranks de magias e a build de nível 60, que vem da página de talentos.
 - Ampliar mapeamento para barras substitutas e macros complexos após testar as barras padrão.
 - Avaliar aproximações de ecos somente com opção explícita e calibração; as contagens atuais continuam dependendo de leitura pública.
 
