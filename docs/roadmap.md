@@ -62,9 +62,9 @@ Em 15/11/2026, a primeira captura da 0.8.1 na build 70938 confirmou carregamento
 - Repetir o ciclo após acerto, erro/esquiva, expiração, dispel, troca de alvo e fim de combate.
 - Confirmar quais dados permanecem públicos durante combate; estados restritos devem limpar orientações anteriores e mostrar uma indicação de conferência.
 - Conferir no jogo as demais preferências e perfis após a migração; Leveling/Single foi registrado na primeira captura.
-- Conferir Single/AoE e o cooldown da dica com o painel fechado; não exigir leitura de vida secreta.
+- Conferir Single/AoE e o cooldown da dica com o painel fechado; não exigir leitura de vida secreta. O modo Auto já foi validado em melee na 0.12.3.
 - Medir a latência de `C_Log`; chegada a `General.log` durante a sessão, antes de outro reload, já confirmada.
-- Conferir que o HUD de selo desaparece durante restrições, inclusive se antes mostrava ausência. Detecção exata de ausência de selo em combate não está validada, pois a política bloqueou a consulta.
+- Conferir que o HUD de selo desaparece durante restrições, inclusive se antes mostrava ausência. A ausência de selo em combate foi observada na 0.11.3 pelo item **Seals** do Cooldown Manager, coincidindo com a evidência de Judgement; sem o Cooldown Manager, continua dependendo da usabilidade de Judgement.
 
 ## Prioridade após o feedback de uso
 

@@ -28,12 +28,12 @@ Foi localizado o [Q&A oficial de 17/09/2026](https://www.youtube.com/watch?v=Y5z
 
 | Informação | Situação e próximo passo |
 | --- | --- |
-| Versão e build instaladas | Informadas pelo jogador: 1.60.1 (70938). Ainda sem execução local de `GetBuildInfo()`. |
-| `## Interface:` do `.toc` | A versão inicial declara 16001, com verificação em tempo de execução. Esse valor ainda não foi obtido diretamente do cliente do jogador; confirmar com `GetBuildInfo()`. |
-| Pasta de instalação e variante de `.toc` | Instalação em `Faugus/battlenet` confirmada pelo executável. Carregamento confirmado na pasta antiga `MyPalladin`. Em 15/11/2026, a migração para `Interface/AddOns/MyPaladin/MyPaladin.toc` foi concluída: seis arquivos iguais ao projeto, pasta antiga fora de `AddOns` e configurações de um personagem preservadas. Falta conferir o carregamento da 0.8 no jogo. |
+| Versão e build instaladas | Resolvido: o `session/start` do diagnóstico grava `GetBuildInfo()`, e as capturas desde a 0.8.1 registram a build 70938. |
+| `## Interface:` do `.toc` | A versão inicial declara 16001, com verificação em tempo de execução. O addon carrega na build 70938 com esse valor, confirmado pelas capturas. |
+| Pasta de instalação e variante de `.toc` | Instalação em `Faugus/battlenet` confirmada pelo executável. Carregamento confirmado na pasta antiga `MyPalladin`. Em 15/11/2026, a migração para `Interface/AddOns/MyPaladin/MyPaladin.toc` foi concluída: seis arquivos iguais ao projeto, pasta antiga fora de `AddOns` e configurações de um personagem preservadas. O carregamento da 0.8.1 foi confirmado pela primeira captura, em 15/11/2026. |
 | APIs de auras, spells, cooldowns e talentos | Confirmar presença, assinatura, eventos e permissões na build instalada. Presença não comprova que o retorno pode ser comparado durante combate. |
-| Dados para sugerir a próxima habilidade | Viabilidade pendente: depende do que a API permite ler e processar em combate. |
-| IDs de spells, talentos e auras | Não foram obtidos nem inventados. Precisam vir do cliente/base de Forever e ser verificados. |
+| Dados para sugerir a próxima habilidade | Resolvido: implementado na 0.9–0.10 com usabilidade, alcance e flags públicos de cooldown; ver [assistência de combate](assistencia-combate.md). |
+| IDs de spells, talentos e auras | Usados só IDs de registros de Forever, como Echo of Command 1311703 e Unsealed Wrath 1310735. A leitura real do buff de ecos ainda falta validar no cliente. |
 
 O Context7 foi consultado primeiro: `resolve-library-id` para World of Warcraft e `query-docs` em `/gethe/wow-ui-source`. O trecho de documentação gerada da Blizzard, espelhado no ramo `live`, define o quarto retorno de `GetBuildInfo()` como `interfaceVersion`. Esse ramo não prova a disponibilidade ou o valor em Forever. [Código de referência: BuildDocumentation.lua](https://github.com/gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/BuildDocumentation.lua).
 
