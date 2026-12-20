@@ -136,13 +136,26 @@ class Monitor:
             state, count = event["state"], event.get("count")
             if event["feature"] == "seal_hud" and state in {"echo_build", "echo_swap", "echo_wait", "echo_return"}:
                 valid = type(count) is int and {
-                    "echo_build": count in (0, 1), "echo_swap": count in (2, 3),
+                    "echo_build": count in (0, 1, 2), "echo_swap": count == 3,
                     "echo_wait": count in (1, 2, 3), "echo_return": count == 0,
                 }[state]
                 if not valid:
                     issues.append(f"{event['session']} #{event['seq']}: {state} count={count}")
         lines += ["", f"Inconsistências na contagem de ecos: {len(issues)}."]
         lines += ["- " + text for text in issues[:20]]
+        sessions = [e["session"] for e in events if e["feature"] == "snapshot"]
+        snapshot = [e for e in events if e["feature"] == "snapshot" and sessions and e["session"] == sessions[-1]]
+        lines += ["", "## Personagem no último logout", ""]
+        if not snapshot:
+            lines.append("Sem snapshot nesta captura (requer 0.12.11 e saída ou /reload fora de combate).")
+        for e in snapshot:
+            value = e.get("count", "indisponível")
+            text = {"level": f"- Nível: {value}", "stat": f"- {e.get('detail')}: {value}",
+                    "equip": f"- Slot {value}: {e.get('detail', '')} (item {e.get('spell')})",
+                    "talent": f"- Talento: {e.get('detail', '')}" + (f" (spell {e['spell']})" if "spell" in e else ""),
+                    "talent_export": f"- Exportação de talentos: `{e.get('detail', 'indisponível')}`"}.get(e["state"])
+            if text:
+                lines.append(text)
         lines += ["", "## Últimos registros", "", "```jsonl"]
         lines += [json.dumps(e, ensure_ascii=True, allow_nan=False) for e in events[-30:]]
         lines += ["```", "", "Não observado significa sem evidência nesta captura; não equivale a aprovado.", ""]

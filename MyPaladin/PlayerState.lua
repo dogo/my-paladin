@@ -506,3 +506,59 @@ function addon.GetManaText(current, maximum, settings)
     local low = settings.manaWarning and current / maximum < settings.manaThreshold / 100
     return (low and "Low mana: " or "Mana: ") .. percent .. "%", low, true
 end
+
+-- Character snapshot for offline analysis, taken on logout/reload; every read is optional and secrets are skipped.
+local function Read(fn, ...)
+    if type(fn) ~= "function" then return end
+    local ok, a, b, c = pcall(fn, ...)
+    if not ok or (issecretvalue and (issecretvalue(a) or issecretvalue(b) or issecretvalue(c))) then return end
+    return a, b, c
+end
+
+local function Snapshot(state, values) addon.Trace("snapshot", state, values) end
+
+function addon.TraceCharacter()
+    local level = Read(UnitLevel, "player")
+    Snapshot("level", { count = level })
+    for index, stat in ipairs({ "Strength", "Agility", "Stamina", "Intellect", "Spirit" }) do
+        local _, effective = Read(UnitStat, "player", index)
+        Snapshot("stat", { count = effective, detail = stat })
+    end
+    local base, plus, minus = Read(UnitAttackPower, "player")
+    Snapshot("stat", { count = base and (base + (plus or 0) + (minus or 0)), detail = "Attack Power" })
+    for _, entry in ipairs({ { GetCritChance, nil, "Melee crit %" }, { GetHitModifier, nil, "Melee hit %" },
+        { GetSpellCritChance, 2, "Holy spell crit %" }, { GetSpellHitModifier, nil, "Spell hit %" },
+        { GetSpellBonusDamage, 2, "Holy spell damage" }, { GetExpertise, nil, "Expertise" } }) do
+        local value = Read(entry[1], entry[2])
+        Snapshot("stat", { count = value, detail = entry[3] })
+    end
+    local _, equipped = Read(GetAverageItemLevel)
+    Snapshot("stat", { count = equipped, detail = "Equipped item level" })
+    for slot = 1, 19 do
+        local itemID = Read(GetInventoryItemID, "player", slot)
+        if itemID then
+            local link = Read(GetInventoryItemLink, "player", slot)
+            local name = type(link) == "string" and link:match("%[(.-)%]") or ""
+            Snapshot("equip", { spell = itemID, count = slot, detail = name })
+        end
+    end
+    local traits = C_Traits
+    local configID = C_ClassTalents and Read(C_ClassTalents.GetActiveConfigID)
+    local config = configID and traits and Read(traits.GetConfigInfo, configID)
+    local treeID = type(config) == "table" and type(config.treeIDs) == "table" and config.treeIDs[1]
+    local nodes = treeID and Read(traits.GetTreeNodes, treeID)
+    if type(nodes) ~= "table" then Snapshot("talent", { detail = "Talent tree unavailable" }); return end
+    Snapshot("talent_export", { detail = Read(traits.GenerateImportString, configID) })
+    for _, nodeID in ipairs(nodes) do
+        local node = Read(traits.GetNodeInfo, configID, nodeID)
+        local rank = type(node) == "table" and node.activeRank
+        local entryID = rank and rank > 0 and type(node.activeEntry) == "table" and node.activeEntry.entryID
+        local entry = entryID and Read(traits.GetEntryInfo, configID, entryID)
+        local definition = type(entry) == "table" and entry.definitionID and Read(traits.GetDefinitionInfo, entry.definitionID)
+        local spellID = type(definition) == "table" and definition.spellID
+        if spellID then
+            local name = C_Spell and Read(C_Spell.GetSpellName, spellID) or ""
+            Snapshot("talent", { spell = spellID, count = rank, detail = name .. " " .. rank .. "/" .. tostring(node.maxRanks) })
+        end
+    end
+end

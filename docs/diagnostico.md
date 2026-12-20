@@ -23,6 +23,12 @@ python scripts/monitor_session.py
 
 O leitor gera `.diagnostics/report.md` e `events.jsonl`. Ele extrai apenas os registros com prefixo `MPALADIN1|`, sem executar Lua, e remove duplicatas por sessão/sequência. Para outro cliente, use `--game-dir '/caminho/_forever_'`.
 
+## Snapshot do personagem — 0.12.11
+
+Ao sair do jogo ou dar `/reload` fora de combate, o addon grava registros `snapshot`: nível, atributos (Strength a Spirit, Attack Power, crítico, acerto, dano sagrado, Expertise, item level equipado), itens equipados por slot (ID e nome do item) e talentos com rank, além da string de exportação dos talentos. O relatório mostra o último snapshot na seção **Personagem no último logout**.
+
+Cada leitura é opcional: API ausente, erro ou valor secreto deixam o campo de fora, aparecendo como `indisponível`, sem interromper o resto. Em combate o snapshot não é gravado. Não inclui nomes de jogadores nem do personagem. São cerca de 70 registros por saída, dentro do buffer de 1000.
+
 ## Acompanhamento ao vivo
 
 ```sh

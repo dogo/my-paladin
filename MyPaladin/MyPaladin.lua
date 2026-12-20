@@ -802,6 +802,7 @@ events:SetScript("OnEvent", function(self, event, unit, action, spellID)
         RefreshProfile()
         Say("Active profile: " .. addon.GetProfile().name .. ". Use /mp to open or close.")
     elseif event == "PLAYER_LOGOUT" then
+        if not InCombatLockdown() then addon.TraceCharacter() end
         addon.Trace("session", "logout")
     elseif event == "PLAYER_DEAD" then
         addon.combatPlayerDead = true

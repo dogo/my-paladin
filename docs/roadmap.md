@@ -45,6 +45,7 @@ Implementado significa código disponível e testes locais aprovados. Instalaç�
 | 0.12.8 | Painel começa fechado no login (abre com `/mp`); velocidade da arma lida pelo número com duas casas decimais, sem depender da palavra "Speed" |
 | 0.12.9 | Revisão dos guias de 14/12/2026 aceita para o patch 1.60.1 |
 | 0.12.10 | Revisão dos guias de 20/12/2026 aceita para o patch 1.60.1 (só BiS mudou; sem impacto nas regras) |
+| 0.12.11 | Snapshot do personagem ao sair ou dar `/reload` fora de combate: nível, atributos, equipamento e talentos, na seção "Personagem no último logout" do relatório. O monitor passa a conferir os ecos pela regra de 3 acúmulos |
 | Monitor | Consulta dos oito guias, relatório de diferenças e aceitação manual das revisões |
 
 Os ecos só são orientados com Unsealed Wrath e os dois selos aprendidos, Command como selo base recomendado e dados acessíveis. Não há troca automática de selos nem lançamento de habilidades.

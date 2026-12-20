@@ -19,7 +19,7 @@ monitor = module("monitor_session")
 installer = module("install_addon")
 
 
-def event(seq=1, state="echo_swap", count=2):
+def event(seq=1, state="echo_swap", count=3):
     return {"schema": 1, "session": "123456-1", "seq": seq, "feature": "seal_hud", "state": state, "count": count}
 
 
@@ -44,6 +44,22 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertIn("| api_target_health | public | restricted | UnitHealth returned a secret |", report)
         self.assertIn("| api_target_type | não observado | call_failed |", report)
         self.assertIn("causa não confirmada", report)
+
+    def test_echo_counts_follow_three_stack_rule_and_snapshot_is_reported(self):
+        tail = monitor.Monitor("/unused")
+        records = [event(1, "echo_build", 2), event(2, "echo_swap", 3), event(3, "echo_swap", 2),
+                   {**event(4), "feature": "snapshot", "state": "level", "count": 42},
+                   {**event(5), "feature": "snapshot", "state": "talent", "spell": 1310735, "count": 1,
+                    "detail": "Unsealed Wrath 1/1"},
+                   {"schema": 1, "session": "123456-1", "seq": 6, "feature": "snapshot", "state": "stat", "detail": "Melee hit %"}]
+        for record in records:
+            tail.events[(record["session"], record["seq"])] = record
+        report, _ = tail.report()
+        self.assertIn("Inconsistências na contagem de ecos: 1.", report)
+        self.assertIn("echo_swap count=2", report)
+        self.assertIn("- Nível: 42", report)
+        self.assertIn("- Talento: Unsealed Wrath 1/1 (spell 1310735)", report)
+        self.assertIn("- Melee hit %: indisponível", report)
 
     def test_reads_native_and_lua_strings_without_executing_code(self):
         record = event()

@@ -219,6 +219,7 @@ luajit tests/api_diagnostics_test.lua
 luajit tests/rotation_test.lua
 luajit tests/combat_state_test.lua
 luajit tests/action_hints_test.lua
+luajit tests/character_snapshot_test.lua
 python -m unittest discover -s tests -p 'test_*.py'
 ```
 
