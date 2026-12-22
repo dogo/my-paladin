@@ -75,6 +75,48 @@ Pre-Raid: Shockadin
 paladin/undead/FQBgcO4gEx4J3hAQ4iKw5H6gdGvgakgdAQBB407H1UcBC1Nj8AosBAD4vJ5BF4vJ90oZAG4vJ7BH41ae1UcBI4vJ-8AqFSBJ4vJ68AhvwBK4vJ_8AgCWAL1MjAM46P2ANzJtAO46QWBP46P78AhfjBQpn8AhfcAS1aD
 ```
 
+### Rankings de equipamentos de 22/12/2026
+
+A captura completa de 22/12 acrescenta rankings por slot para Unsealed Wrath (UW) e Shockadin, mantendo o conteúdo pré-raid em abas próprias, inclusive armas rápidas para Shockadin. Os cinco payloads de gear planner e os de talentos continuam idênticos aos revisados em 20/12. Os IDs abaixo vêm do markup do [guia BiS](https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear).
+
+| Slot | BiS UW (IDs) | BiS Shockadin (IDs) |
+| --- | --- | --- |
+| Cabeça | 278488 | 278488 |
+| Ombros | 280929 (set) | 278946 |
+| Costas | 278446 | 278539 |
+| Peito | 280928 (set) | 278935 |
+| Pulsos | 279494 | 279494 |
+| Mãos | 280925 (set) | 279503 |
+| Cintura | 278308 | 279497 |
+| Pernas | 280927 (set) | 278932 (278486 praticamente empatado) |
+| Pés | 280926 (set) | 278459 |
+| Pescoço | 279498 | 278495 |
+| Anéis | 278921, 280212 | 278921, 280212 |
+| Trinkets | 11815, 22321, 19289 | 19289, 22321 |
+| Arma de duas mãos | 278217 | 278217 |
+| Librams | 23203, 272435 | 23203, 272435 |
+
+O bônus de cinco peças fundamenta o ranking de UW; sem ele, peças avulsas como 278500 (peito), 278932 (pernas) e 278459 (pés) ganham valor. Os trinkets 270276 e 270275 são favorecidos pelo bioma de Hyjal Summit, e os efeitos de armas contra tipos específicos de inimigo também alteram sua posição no ranking. O texto de trinkets apresenta 11815 entre as melhores opções para ambas as builds, mas a tabela de Shockadin o classifica como Near BiS. O guia ainda pede confirmação em jogo de como o efeito do libram 23203 se comporta quando outro paladino o usa ou quando o jogador troca de libram; 272435 é a alternativa e 279248 aparece como Near BiS de Shockadin.
+
+Os IDs distintos em tags `[item=...]` de BiS passaram de 189 para 298 (109 adicionados, nenhum removido); no conjunto dos oito artigos monitorados, de 251 para 359. Os IDs novos na página são:
+
+```text
+12930 18204 18404 18423 20512 272682 272858 275977 275982
+278204 278217 278236 278239 278270 278277 278280 278298 278301
+278308 278311 278320 278322 278395 278412 278414 278424 278427
+278431 278432 278433 278441 278446 278458 278459 278475 278478
+278486 278488 278495 278496 278500 278501 278506 278507 278509
+278526 278537 278539 278547 278549 278607 278608 278613 278614
+278616 278657 278661 278669 278678 278915 278916 278917 278921
+278923 278924 278925 278930 278932 278935 278937 278941 278945
+278946 278951 278956 278959 278961 278962 278965 278966 278968
+278970 278971 278972 278973 278974 278975 278976 278977 278978
+278980 278981 278986 278988 278990 279263 279485 279486 279494
+279497 279498 279503 279512 280206 280209 280210 280211 280212 280573
+```
+
+As referências distintas na página também cresceram de 49 para 73 NPCs, de 30 para 31 missões, de zero para dois objetos e de nove para dez facções. Permanecem três conjuntos, 13 magias e uma moeda. A revisão cobre as tabelas publicadas; o desempenho simulado e os atributos individuais dos itens continuam sem validação em jogo.
+
 ## Páginas adicionais encontradas e consultadas
 
 | Página | Status e conteúdo coberto | Consequência |

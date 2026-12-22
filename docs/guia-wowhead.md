@@ -40,6 +40,7 @@ Os relatórios do monitor guardam só um trecho de cada diff, e os snapshots ant
 - **14/12 — Leveling**: nova seção de equipamentos de leveling, com tabela de armas recomendadas. O addon não avalia equipamentos.
 - **14/12 — BiS**: os bônus de tier datamined da beta deram lugar ao aviso de um rework de itens na terça seguinte.
 - **20/12 — BiS**: o BiS foi atualizado após o rework de 15/12; Tier 1 com ilvl 70–72 e novos sets nos planners UW e Shockadin. Payloads em [cobertura](cobertura-guia.md). Sem impacto no addon.
+- **22/12 — BiS**: rankings de raid publicados para Unsealed Wrath e Shockadin nos 14 grupos de equipamentos, com abas para as opções pré-raid anteriores. UW prioriza cinco peças do Tier 1 (ombros, peito, mãos, pernas e pés); Shockadin usa peças avulsas. Os principais trinkets continuam vindo de conteúdo pré-raid e armas/trinkets podem mudar de valor conforme o bioma e o tipo de inimigo. Os cinco planners continuam iguais. Novos IDs, rankings e ressalvas em [cobertura](cobertura-guia.md). Sem impacto nas regras do addon, que acompanha equipamento para diagnóstico e escolha de selo por tipo/velocidade da arma.
 
 A coluna "Atualização exibida" da tabela acima é de 14/11/2026, exceto a data de Rotation; o monitor não registra a data exibida nas páginas.
 

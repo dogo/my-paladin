@@ -47,6 +47,7 @@ Implementado significa código disponível e testes locais aprovados. Instalaç�
 | 0.12.10 | Revisão dos guias de 20/12/2026 aceita para o patch 1.60.1 (só BiS mudou; sem impacto nas regras) |
 | 0.12.11 | Snapshot do personagem ao sair ou dar `/reload` fora de combate: nível, atributos, equipamento e talentos, na seção "Personagem no último logout" do relatório. O monitor passa a conferir os ecos pela regra de 3 acúmulos |
 | 0.12.12 | Talentos e treinamento conferidos com o guia de leveling (`/mp training`, aviso no chat) e brilho no próximo talento do guia na janela de talentos quando há pontos livres |
+| 0.12.13 | Revisão dos guias de 22/12/2026 para o patch 1.60.1; BiS ganhou rankings de raid por slot e build, sem impacto nas regras do addon |
 | Monitor | Consulta dos oito guias, relatório de diferenças e aceitação manual das revisões |
 
 Os ecos só são orientados com Unsealed Wrath e os dois selos aprendidos, Command como selo base recomendado e dados acessíveis. Não há troca automática de selos nem lançamento de habilidades.
